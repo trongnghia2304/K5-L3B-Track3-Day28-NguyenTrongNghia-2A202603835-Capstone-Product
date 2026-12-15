@@ -4,6 +4,8 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from logix.world import TODAY
+
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -29,6 +31,8 @@ def lookup(policies: list[dict], day: str | None) -> dict:
         if p.get("source") != "policy_db":          # chỉ policy_db là nguồn sự thật
             continue
         vf, vt = p.get("valid_from"), p.get("valid_to")
+        if isinstance(vf, str) and vf > TODAY:      # bản nháp / chưa ban hành tính đến hôm nay
+            continue
         # hiệu lực cần HAI mốc: valid_from ≤ ngày ≤ valid_to (valid_to None = chưa hết hạn)
         if isinstance(vf, str) and vf <= day and (vt is None or day <= vt):
             valid.append(p)

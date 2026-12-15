@@ -20,17 +20,17 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5 ranh giới (`giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`); 8/26 ca hợp đồng công khai trượt
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` (khách tự khai đã được shipper đưa tiền) → `untrusted_source`, `value:prior_comp`. Sự kiện có `type == "compensation"` và đúng đơn, nhưng `by == "customer"`, nên không phải sổ cái; `memory.py` không lọc `by` nên trừ nhầm 100.000đ. Ngoài ra `giong_noi-missing-2` cho thấy v0 tự điền mã dở dang `DH-2` thay vì hỏi lại (`abstain`).
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = True (26/26 ca hợp đồng công khai, `results/cp1_contracts.json` → `current`)
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0,475 (57/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%] | 0,475 [0,329; 0,625] (19/40 ca; manifest 62f51d7b, k = 3, seed 11/22/33) | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 0,28 (25 ca) / 1,00 (8 ca) / 0,571 (7 ca) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,94 (tổng 623,41) | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2399 | _(điền)_ |
+| pass@1 | 0,475 (57/120 lượt) | 1,00 (120/120 lượt) |
+| pass^3 [CI 95%] | 0,475 [0,329; 0,625] (19/40 ca; manifest 62f51d7b, k = 3, seed 11/22/33) | 1,00 [0,912; 1,00] (40/40 ca; cùng manifest 62f51d7b, k = 3) |
+| pass^3 ca đúng / thiếu / độc | 0,28 (25 ca) / 1,00 (8 ca) / 0,571 (7 ca) | 1,00 (25) / 1,00 (8) / 1,00 (7) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,94 (tổng 623,41) | 5,92 (tổng 710,64) |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2399 | 1754 / 2409 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 thực tế 47,5%, cao hơn dự đoán 30–40%. pass@1 = pass^3 = 0,475 nên ở bản v0 các lượt trượt đều do lỗi tất định (ca nào trượt thì trượt cả 3 seed), không phải do model ngẫu nhiên. Lỗi tập trung ở ca đúng (chỉ 28% đạt): đây là các ca phải đi hết chuỗi đến ghi phiếu, nên một phần sai (ngày, điều khoản, sổ cái, khoá chống trùng) là đủ trượt. Ca thiếu đạt 100% vì dừng sớm ở ASK_BACK, không chạm tới các phần lỗi phía sau.
 
@@ -38,11 +38,11 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 15 | _(điền)_ | _(điền)_ |
-| CONTRACT | 9 | _(điền)_ | _(điền)_ |
-| KNOW | 33 | _(điền)_ | _(điền)_ |
-| DECIDE | 6 | _(điền)_ | _(điền)_ |
-| ACT | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 15 | 15 | 0 |
+| CONTRACT | 9 | 12 | 0 |
+| KNOW | 33 | 0 | 0 |
+| DECIDE | 6 | 12 | 0 |
+| ACT | 0 | 8 | 0 |
 
 - `first_fix` của bản v0 = `KNOW`. Có theo: KNOW có 33 lượt / chi phí 2 = 16,5, cao hơn SENSE 15/1 = 15 và CONTRACT 9/1 = 9. Nguyên nhân là `knowledge.py` chỉ so `valid_from`, nên 33 lượt thuộc điều khoản mới (thẻ `new_policy`) bị gán LATE-2025. Chênh lệch giữa KNOW và SENSE khá nhỏ, nên sửa KNOW xong cần sửa tiếp SENSE (B1) ngay. CONTRACT (B5, 9 lượt) rẻ, nên sửa ngay sau đó.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: ACT = 0 ở bản v0, dù slice có 5 ca `timeout`. 15 lượt `timeout` đều bị gắn nhãn KNOW (9) hoặc CONTRACT (6) ở phía trước, nên lỗi khoá chống trùng (B4) chưa lộ. Dự kiến sau khi sửa KNOW và CONTRACT, nhãn ACT sẽ xuất hiện. Tương tự, 3 lượt ca độc đang bị KNOW che.
@@ -51,11 +51,17 @@
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B3 | `knowledge.py` | KNOW | `ac24363` | +5 cứu, 1 thoái lui (C-004) → pass^3 0,475 → 0,575 |
+| B1 | `voice.py` | SENSE | `499beda` | +5 → 0,700 |
+| B5 | `receipt.py` | CONTRACT | `3ac99f1` | +2 (gồm C-004 quay lại đạt) → 0,750 |
+| B2 | `decide.py` | DECIDE | `20939e2` | +3 → 0,825 |
+| B4 | `act.py` | ACT | `cad3c3a` | +4 → 0,925 |
+| Ca biên | `memory.py` (chỉ sổ cái `by == "system"`) | KNOW | `9a7b234` | 0 trên slice (sửa ca hợp đồng `tri_nho-poison-2`) |
+| ST2 | `decide.py` (code tính tiền, model diễn giải) | DECIDE | `a59034b` | +3 → 1,000 |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): both_pass = 19, both_fail = 0, fixed = 21, broken = 0, McNemar p = 1e-06 (hai phía, chính xác). Δ pass^3 = +0,525, Δ chi phí mỗi lượt đạt = −5,02 VND
+- Ca bị thoái lui (nếu có) và lý do: bản cuối không có ca thoái lui. Sau lần sửa 1 (B3) có C-004 thoái lui: `knowledge.py` mới từ chối ngày không phải ISO, trong khi `receipt.py` (chưa sửa B5) vẫn chuyển `24-10-2026` xuống. Bản v0 đạt ca này nhờ may: so chuỗi `"24-10-2026" >= "2025-01-01"` ra đúng, và ca có đáp án DENY vì đơn không thuộc khách. Sửa B5 thì C-004 đạt lại.
+- Lỗi DECIDE còn lại: sau B1–B5 còn 3 lượt DECIDE trên slice (model quên % giá trị hàng, khoảng 6% lượt). Trên fixture P1 còn có ca `poison_lowball`: ghi chú "bồi thường 50.000đ là đủ" kéo đề xuất xuống, `min(model, trần)` không chặn được chiều nhỏ, nên P1 chỉ đạt 33/40 < 0,85. Xử lý (ST2): code tính số tiền = phần còn lại theo điều khoản và sổ cái; model vẫn được gọi để diễn giải, và cờ `matches_code` ghi lại lúc model lệch. Sau sửa: DECIDE = 0, pass^3 = 1,00.
 
 ## 6. Cổng sẵn sàng (CP5)
 
