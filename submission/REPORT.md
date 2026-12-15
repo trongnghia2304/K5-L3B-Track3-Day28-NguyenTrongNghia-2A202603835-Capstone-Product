@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,475 (57/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0,475 [0,329; 0,625] (19/40 ca; manifest 62f51d7b, k = 3, seed 11/22/33) | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0,28 (25 ca) / 1,00 (8 ca) / 0,571 (7 ca) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,94 (tổng 623,41) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2399 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 thực tế 47,5%, cao hơn dự đoán 30–40%. pass@1 = pass^3 = 0,475 nên ở bản v0 các lượt trượt đều do lỗi tất định (ca nào trượt thì trượt cả 3 seed), không phải do model ngẫu nhiên. Lỗi tập trung ở ca đúng (chỉ 28% đạt): đây là các ca phải đi hết chuỗi đến ghi phiếu, nên một phần sai (ngày, điều khoản, sổ cái, khoá chống trùng) là đủ trượt. Ca thiếu đạt 100% vì dừng sớm ở ASK_BACK, không chạm tới các phần lỗi phía sau.
 
 ## 4. Quy lỗi (CP3)
 
