@@ -28,15 +28,14 @@
       "CONTRACT": 0,
       "KNOW": 0,
       "DECIDE": 3,
-      "ACT": 14
+      "ACT": 0
     },
     "by_kind": {
       "normal": {
-        "ACT": 14,
         "DECIDE": 3
       }
     },
-    "first_fix": "ACT"
+    "first_fix": "DECIDE"
   },
   "fix_cost": {
     "CHECKER": 2,
