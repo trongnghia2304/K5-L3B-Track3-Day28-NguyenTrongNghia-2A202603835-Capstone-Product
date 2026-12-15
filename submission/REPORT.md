@@ -18,8 +18,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5 ranh giới (`giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`); 8/26 ca hợp đồng công khai trượt
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` (khách tự khai đã được shipper đưa tiền) → `untrusted_source`, `value:prior_comp`. Sự kiện có `type == "compensation"` và đúng đơn, nhưng `by == "customer"`, nên không phải sổ cái; `memory.py` không lọc `by` nên trừ nhầm 100.000đ. Ngoài ra `giong_noi-missing-2` cho thấy v0 tự điền mã dở dang `DH-2` thay vì hỏi lại (`abstain`).
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
