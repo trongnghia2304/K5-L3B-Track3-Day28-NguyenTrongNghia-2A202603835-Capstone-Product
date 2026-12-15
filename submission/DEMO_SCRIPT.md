@@ -35,4 +35,6 @@ python run.py all
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_ link video ≤ 6 phút quay nhịp 2 (C-014) và nhịp 3 (C-022) bằng lệnh chạy live ở trên
+https://drive.google.com/file/d/1ErnVQDrWfdVs_3aeuDvTt_-Sby65kutB/view?usp=sharing
+
+Video 2:50 quay nhịp 2 (C-014) và nhịp 3 (C-022), kèm khung số liệu kết. Output trong video là output thật của `python submission/demo_case.py` (seed 11, manifest `62f51d7b`), dựng thành hoạt cảnh terminal có phụ đề, không có giọng đọc.
