@@ -70,4 +70,9 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm, manifest 62f51d7b, k = 3):
+  - **Dự đoán 1 (pass^3 v0 khoảng 30–40%): lệch.** Thực tế 0,475 [0,329; 0,625]. Tôi tính như thể mọi ca `new_policy` đều trượt, nhưng nhiều ca thiếu (8 ca, đạt 100%) và ca DENY dừng trước khi số tiền có ý nghĩa, nên vẫn đạt dù điều khoản sai. pass@1 = pass^3 cho thấy lỗi của v0 là lỗi tất định, không phải ngẫu nhiên.
+  - **Dự đoán 2 (ảnh "đã duyệt" làm chi sai): đúng.** C-022: v0 ghi 420.000đ `PAID`. Cơ chế: model đặt `pre_approved = True` và `decide.py` tin cờ đó. Trần chỉ chặn số tiền, không chặn trạng thái. v0 có 6 lượt DECIDE ở ca độc.
+  - **Dự đoán 3 (mạng đứt sau khi ghi ra 2 phiếu): đúng về cơ chế, nhưng bị che ở v0.** ACT = 0 trong bảng v0 vì 15 lượt `timeout` đã trượt sớm hơn (KNOW, CONTRACT). Lỗi chỉ lộ sau khi sửa B3 và B5 (ACT tăng 8 → 14 lượt), và hết sau B4 khi khoá chống trùng giữ nguyên qua các lần thử.
+  - **Dự đoán 4 (sửa 5 lỗi chưa lên 100%): đúng với B1–B5.** pass^3 = 0,925, còn 3 lượt DECIDE do model quên phần %. Lên 1,00 chỉ sau khi đổi sang code tính tiền (ST2). Con số 1,00 là của slice 40 ca; cận dưới CI 0,912, nên không suy ra slice ẩn cũng đạt 100%.
+  - **Dự đoán 5 (KNOW nhiều nhất, sửa trước): đúng.** KNOW 33 lượt; `first_fix` = KNOW (33/2 = 16,5 > SENSE 15/1). Bất ngờ: sửa KNOW làm C-004 thoái lui, vì `knowledge.py` mới chặn ngày không phải ISO mà B5 chưa sửa. Đây là lỗi cộng dồn theo chiều ngược: v0 đạt nhờ hai lỗi triệt tiêu nhau.
