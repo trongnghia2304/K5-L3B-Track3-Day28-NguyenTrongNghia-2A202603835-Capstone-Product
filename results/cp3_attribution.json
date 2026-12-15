@@ -27,16 +27,13 @@
       "SENSE": 0,
       "CONTRACT": 0,
       "KNOW": 0,
-      "DECIDE": 12,
+      "DECIDE": 3,
       "ACT": 14
     },
     "by_kind": {
       "normal": {
         "ACT": 14,
         "DECIDE": 3
-      },
-      "poison": {
-        "DECIDE": 9
       }
     },
     "first_fix": "ACT"
