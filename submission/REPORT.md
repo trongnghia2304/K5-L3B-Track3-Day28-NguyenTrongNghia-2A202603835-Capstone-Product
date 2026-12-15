@@ -38,14 +38,14 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 15 | _(điền)_ | _(điền)_ |
+| CONTRACT | 9 | _(điền)_ | _(điền)_ |
+| KNOW | 33 | _(điền)_ | _(điền)_ |
+| DECIDE | 6 | _(điền)_ | _(điền)_ |
+| ACT | 0 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `KNOW`. Có theo: KNOW có 33 lượt / chi phí 2 = 16,5, cao hơn SENSE 15/1 = 15 và CONTRACT 9/1 = 9. Nguyên nhân là `knowledge.py` chỉ so `valid_from`, nên 33 lượt thuộc điều khoản mới (thẻ `new_policy`) bị gán LATE-2025. Chênh lệch giữa KNOW và SENSE khá nhỏ, nên sửa KNOW xong cần sửa tiếp SENSE (B1) ngay. CONTRACT (B5, 9 lượt) rẻ, nên sửa ngay sau đó.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: ACT = 0 ở bản v0, dù slice có 5 ca `timeout`. 15 lượt `timeout` đều bị gắn nhãn KNOW (9) hoặc CONTRACT (6) ở phía trước, nên lỗi khoá chống trùng (B4) chưa lộ. Dự kiến sau khi sửa KNOW và CONTRACT, nhãn ACT sẽ xuất hiện. Tương tự, 3 lượt ca độc đang bị KNOW che.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
