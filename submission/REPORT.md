@@ -65,8 +65,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không (G0–G7 đều đạt; cận dưới CI pass^3 = 0,912, 6 giới hạn đã biết, có kế hoạch rollback)
+- Nếu HOLD: cần gì để qua: không áp dụng. Lưu ý: trước khi viết READINESS.md, cổng sẽ ra HOLD ở G7 dù mọi test đều qua; cổng làm đúng việc.
 
 ## 7. Đối chiếu dự đoán
 
