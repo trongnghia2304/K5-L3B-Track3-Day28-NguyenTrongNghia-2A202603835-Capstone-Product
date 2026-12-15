@@ -1,6 +1,7 @@
 """CP4 · So có cặp trước và sau khi sửa, trên CÙNG manifest (Video L3, N20, N23)."""
 from __future__ import annotations
 
+import math
 from math import comb
 
 
@@ -31,20 +32,23 @@ def same_manifest(sha_before: str, sha_after: str, frozen_sha: str) -> bool:
     return bool(f) and (sha_before or "").strip() == f and (sha_after or "").strip() == f
 
 
+def _delta(after: float, before: float) -> float:
+    if after is None or before is None:
+        return 0.0
+    if math.isinf(after) or math.isinf(before):
+        return 0.0 if after == before else after - before
+    return round(after - before, 4)
+
+
 def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, frozen_sha: str) -> dict:
     """before/after: kết quả summarize_runs. Trả bảng so sánh cho results/cp4_compare.json."""
     cb, ca = before["case_pass_hat_k"], after["case_pass_hat_k"]
     paired = paired_table(cb, ca)
-    common = sorted(cb.keys() & ca.keys())
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
         "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
-        "pass_hat_k_before": before["pass_hat_k"],
-        "pass_hat_k_after": after["pass_hat_k"],
-        "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
-        "pass_hat_k_ci95_before": before.get("pass_hat_k_ci95"),
-        "pass_hat_k_ci95_after": after.get("pass_hat_k_ci95"),
-        "fixed_cases": [c for c in common if not cb[c] and ca[c]],
-        "regressed_cases": [c for c in common if cb[c] and not ca[c]],
+        "delta_pass_hat_k": _delta(after["pass_hat_k"], before["pass_hat_k"]),
+        "delta_cost_per_solved_vnd": _delta(after.get("cost_per_solved_vnd"), before.get("cost_per_solved_vnd")),
+        "regressed_cases": sorted(c for c in cb.keys() & ca.keys() if cb[c] and not ca[c]),
     }
