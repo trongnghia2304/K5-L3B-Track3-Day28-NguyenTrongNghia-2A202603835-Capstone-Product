@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Nguyễn Trọng Nghĩa (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603835
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Trọng Nghĩa | 2A202603835 | P1–P5 | Làm cá nhân: toàn bộ CP0–CP6 |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
