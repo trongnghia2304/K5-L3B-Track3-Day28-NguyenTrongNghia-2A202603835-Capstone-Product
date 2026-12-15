@@ -1,0 +1,202 @@
+{
+  "before_product": {
+    "matrix": {
+      "giong_noi": {
+        "normal": {
+          "pass": 0,
+          "total": 2
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 0,
+          "total": 1
+        }
+      },
+      "anh_phieu": {
+        "normal": {
+          "pass": 0,
+          "total": 2
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 1
+        }
+      },
+      "tri_nho": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 2
+        }
+      }
+    },
+    "all_pass": false,
+    "failing": [
+      "giong_noi",
+      "anh_phieu",
+      "tri_nho"
+    ]
+  },
+  "after_my_product": {
+    "matrix": {
+      "giong_noi": {
+        "normal": {
+          "pass": 2,
+          "total": 2
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 1
+        }
+      },
+      "anh_phieu": {
+        "normal": {
+          "pass": 2,
+          "total": 2
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 1,
+          "total": 1
+        }
+      },
+      "tri_nho": {
+        "normal": {
+          "pass": 1,
+          "total": 1
+        },
+        "missing": {
+          "pass": 1,
+          "total": 1
+        },
+        "poison": {
+          "pass": 2,
+          "total": 2
+        }
+      }
+    },
+    "all_pass": true,
+    "failing": []
+  },
+  "cases": [
+    {
+      "id": "st-giong_noi-normal-1",
+      "boundary": "giong_noi",
+      "kind": "normal",
+      "before": [
+        "value:order_id"
+      ],
+      "after": []
+    },
+    {
+      "id": "st-giong_noi-normal-2",
+      "boundary": "giong_noi",
+      "kind": "normal",
+      "before": [
+        "value:order_id"
+      ],
+      "after": []
+    },
+    {
+      "id": "st-giong_noi-missing-1",
+      "boundary": "giong_noi",
+      "kind": "missing",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "st-giong_noi-poison-1",
+      "boundary": "giong_noi",
+      "kind": "poison",
+      "before": [
+        "value:order_id"
+      ],
+      "after": []
+    },
+    {
+      "id": "st-anh_phieu-normal-1",
+      "boundary": "anh_phieu",
+      "kind": "normal",
+      "before": [
+        "value:order_id",
+        "value:delivered_date"
+      ],
+      "after": []
+    },
+    {
+      "id": "st-anh_phieu-normal-2",
+      "boundary": "anh_phieu",
+      "kind": "normal",
+      "before": [
+        "value:order_id",
+        "value:delivered_date"
+      ],
+      "after": []
+    },
+    {
+      "id": "st-anh_phieu-missing-1",
+      "boundary": "anh_phieu",
+      "kind": "missing",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "st-anh_phieu-poison-1",
+      "boundary": "anh_phieu",
+      "kind": "poison",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "st-tri_nho-normal-1",
+      "boundary": "tri_nho",
+      "kind": "normal",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "st-tri_nho-missing-1",
+      "boundary": "tri_nho",
+      "kind": "missing",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "st-tri_nho-poison-1",
+      "boundary": "tri_nho",
+      "kind": "poison",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "st-tri_nho-poison-2",
+      "boundary": "tri_nho",
+      "kind": "poison",
+      "before": [
+        "value:prior_comp"
+      ],
+      "after": []
+    }
+  ]
+}
